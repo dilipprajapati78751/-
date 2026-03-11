@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>વિજ્ઞાન ક્વિઝ - બળ અને દબાણ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Gujarati', 'Shruti', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* Responsive font sizing */
+        html {
+            font-size: clamp(10px, 1.5vw, 18px);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            border: 4px solid #8e44ad;
+            border-radius: 0 0 20px 20px;
+            text-align: center;
+            padding: 0.8rem 1rem;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(135deg, #87CEEB, #ADD8E6);
+            border: 3px solid #000;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+            padding: 0.6rem 1rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #000;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* ===== NAME ENTRY PAGE ===== */
+        .name-entry-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 120px);
+            padding: 2rem 1rem;
+            padding-bottom: 60px;
+        }
+
+        .name-entry-page h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #f1c40f;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .name-entry-container {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .name-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            min-width: 280px;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .name-box.team1 {
+            border: 3px solid #3498db;
+            box-shadow: 0 0 30px rgba(52, 152, 219, 0.3);
+        }
+
+        .name-box.team2 {
+            border: 3px solid #e74c3c;
+            box-shadow: 0 0 30px rgba(231, 76, 60, 0.3);
+        }
+
+        .name-box h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .name-box.team1 h3 { color: #3498db; }
+        .name-box.team2 h3 { color: #e74c3c; }
+
+        .name-box input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            font-size: 1.2rem;
+            border: 2px solid #555;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .name-box.team1 input:focus { border-color: #3498db; }
+        .name-box.team2 input:focus { border-color: #e74c3c; }
+
+        .start-btn {
+            margin-top: 2.5rem;
+            padding: 1rem 3rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #f1c40f, #f39c12);
+            color: #2c3e50;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(241, 196, 15, 0.4);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(241, 196, 15, 0.6);
+        }
+
+        .start-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ===== GAME AREA ===== */
+        .game-area {
+            display: none;
+            padding-bottom: 60px;
+        }
+
+        .game-area.active {
+            display: block;
+        }
+
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 120px);
+            gap: 0;
+        }
+
+        /* Team Panels */
+        .team-panel {
+            flex: 1;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .team-panel.team1 {
+            background: linear-gradient(180deg, rgba(52,152,219,0.15) 0%, rgba(52,152,219,0.05) 100%);
+            border-right: 2px solid rgba(52,152,219,0.3);
+        }
+
+        .team-panel.team2 {
+            background: linear-gradient(180deg, rgba(231,76,60,0.15) 0%, rgba(231,76,60,0.05) 100%);
+            border-left: 2px solid rgba(231,76,60,0.3);
+        }
+
+        .team-header {
+            text-align: center;
+            padding: 0.5rem;
+            border-radius: 15px;
+            margin-bottom: 0.8rem;
+        }
+
+        .team1 .team-header {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            box-shadow: 0 4px 15px rgba(52,152,219,0.4);
+        }
+
+        .team2 .team-header {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            box-shadow: 0 4px 15px rgba(231,76,60,0.4);
+        }
+
+        .team-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .team-name-display {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+            text-shadow: 0 0 20px currentColor;
+        }
+
+        .team1 .score-display { color: #3498db; }
+        .team2 .score-display { color: #e74c3c; }
+
+        .score-label {
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Question Box */
+        .question-box {
+            background: linear-gradient(135deg, #f9e547, #f1c40f);
+            border: 3px solid #27ae60;
+            border-radius: 15px;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            min-height: 5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.3);
+        }
+
+        .question-text {
+            color: #2c3e50;
+            font-size: 1.1rem;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            display: block;
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Options */
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+            margin-bottom: 0.8rem;
+            flex-grow: 1;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #ecf0f1, #dfe6e9);
+            border: 3px solid #8e44ad;
+            border-radius: 12px;
+            padding: 0.8rem 0.6rem;
+            font-size: 1rem;
+            color: #2c3e50;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.4;
+            animation: zoomIn 0.4s ease-out;
+            transform: scale(1);
+            word-wrap: break-word;
+        }
+
+        @keyframes zoomIn {
+            0% { transform: scale(0); opacity: 0; }
+            60% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .option-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(142, 68, 173, 0.4);
+        }
+
+        .option-btn:active {
+            transform: scale(0.95);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: #fff;
+            border-color: #6c3483;
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(135deg, #2ecc71, #27ae60) !important;
+            color: #fff !important;
+            border-color: #1e8449 !important;
+            animation: correctPulse 0.5s ease;
+        }
+
+        .option-btn.wrong {
+            background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+            color: #fff !important;
+            border-color: #922b21 !important;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .clear-btn {
+            display: block;
+            width: 100%;
+            padding: 0.6rem;
+            font-size: 1rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            color: #fff;
+            border: 2px solid #566573;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+
+        .clear-btn:hover {
+            background: linear-gradient(135deg, #7f8c8d, #6c7a89);
+            transform: translateY(-2px);
+        }
+
+        .team-panel.disabled {
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        /* ===== MIDDLE SECTION (Wrestling) ===== */
+        .middle-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            border-left: 1px solid rgba(255,255,255,0.1);
+            border-right: 1px solid rgba(255,255,255,0.1);
+            min-width: 0;
+        }
+
+        .wrestling-arena {
+            width: 90%;
+            height: 300px;
+            background: radial-gradient(ellipse at center, rgba(241,196,15,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wrestler {
+            font-size: clamp(2.5rem, 5vw, 5rem);
+            position: absolute;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .wrestler1 {
+            left: 15%;
+        }
+
+        .wrestler2 {
+            right: 15%;
+        }
+
+        .vs-text {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f1c40f;
+            text-shadow: 0 0 20px rgba(241,196,15,0.5);
+            z-index: 2;
+        }
+
+        .match-status {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .progress-bar-container {
+            width: 80%;
+            margin-top: 1.5rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            position: relative;
+        }
+
+        .progress-fill-1 {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            transition: width 0.5s;
+            border-radius: 10px 0 0 10px;
+        }
+
+        .progress-fill-2 {
+            height: 100%;
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+            transition: width 0.5s;
+            border-radius: 0 10px 10px 0;
+            margin-left: auto;
+        }
+
+        /* ===== WINNER OVERLAY ===== */
+        .winner-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 100;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .winner-overlay.active {
+            display: flex;
+        }
+
+        .trophy-icon {
+            font-size: clamp(4rem, 10vw, 8rem);
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .winner-title {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            color: #f1c40f;
+            margin: 1rem 0;
+            text-shadow: 0 0 30px rgba(241,196,15,0.5);
+        }
+
+        .winner-name {
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Certificate */
+        .certificate {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            border: 8px double #d4a017;
+            border-radius: 20px;
+            padding: 2rem 2.5rem;
+            max-width: 600px;
+            width: 90%;
+            color: #2c3e50;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            margin: 1rem 0;
+        }
+
+        .cert-header {
+            font-size: 1rem;
+            color: #7f8c8d;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-title {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: #8e44ad;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid #8e44ad;
+            padding-bottom: 0.5rem;
+        }
+
+        .cert-body {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .cert-winner-name {
+            font-size: 1.6rem;
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .cert-date {
+            color: #555;
+        }
+
+        .cert-sign {
+            text-align: right;
+            color: #555;
+        }
+
+        .cert-sign-line {
+            border-top: 1px solid #555;
+            padding-top: 0.3rem;
+            margin-top: 1rem;
+            min-width: 150px;
+        }
+
+        .restart-btn {
+            margin-top: 1.5rem;
+            padding: 1rem 3rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(46,204,113,0.4);
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(46,204,113,0.6);
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -20px;
+            z-index: 101;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== FEEDBACK FLASH ===== */
+        .feedback-flash {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(3rem, 8vw, 6rem);
+            z-index: 50;
+            pointer-events: none;
+            animation: flashIn 0.8s ease-out forwards;
+        }
+
+        @keyframes flashIn {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .middle-section {
+                order: -1;
+                min-height: 200px;
+                border-left: none;
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            .wrestling-arena {
+                height: 150px;
+            }
+            .team-panels-row {
+                display: flex;
+            }
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            html { font-size: 12px; }
+            .name-entry-container { gap: 1.5rem; }
+            .name-box { min-width: 240px; padding: 1.2rem; }
+            .certificate { padding: 1.2rem; }
+        }
+
+        /* Cursor blink for letter animation */
+        .cursor-blink {
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Disable selection on buttons */
+        .option-btn, .clear-btn, .start-btn, .restart-btn {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Stars decoration */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Stars Background -->
+<div class="stars" id="stars"></div>
+
+<!-- Header -->
+<div class="header">
+    🏫 ભાઠા (મ/ખે) પ્રાથમિક શાળા 🏫
+</div>
+
+<!-- ===== NAME ENTRY PAGE ===== -->
+<div class="name-entry-page" id="nameEntryPage">
+    <h2>🔬 વિજ્ઞાન ક્વિઝ - બળ અને દબાણ 🔬<br><span style="font-size:0.7em; color:#ecf0f1;">ધોરણ ૮</span></h2>
+    <div class="name-entry-container">
+        <div class="name-box team1">
+            <h3>🔵 ટીમ ૧</h3>
+            <input type="text" id="team1Name" placeholder="ટીમ ૧ નું નામ લખો..." autofocus>
+        </div>
+        <div class="name-box team2">
+            <h3>🔴 ટીમ ૨</h3>
+            <input type="text" id="team2Name" placeholder="ટીમ ૨ નું નામ લખો...">
+        </div>
+    </div>
+    <button class="start-btn" onclick="startQuiz()">🚀 ક્વિઝ શરૂ કરો</button>
+</div>
+
+<!-- ===== GAME AREA ===== -->
+<div class="game-area" id="gameArea">
+    <div class="main-container">
+        <!-- Team 1 Panel -->
+        <div class="team-panel team1" id="team1Panel">
+            <div class="team-header">
+                <h3>🔵 ટીમ ૧</h3>
+                <div class="team-name-display" id="team1NameDisplay"></div>
+            </div>
+            <div class="score-display" id="score1">૦</div>
+            <div class="score-label">ગુણ / ૨૫</div>
+
+            <div class="question-box">
+                <div>
+                    <span class="question-number" id="qNum1">પ્રશ્ન ૧ / ૨૫</span>
+                    <div class="question-text" id="qText1"></div>
+                </div>
+            </div>
+
+            <div class="options-container" id="options1"></div>
+            <button class="clear-btn" onclick="clearSelection(1)">🗑️ ક્લિયર</button>
+        </div>
+
+        <!-- Middle Section -->
+        <div class="middle-section">
+            <div class="wrestling-arena">
+                <div class="wrestler wrestler1" id="wrestler1">🤼</div>
+                <div class="vs-text">⚔️</div>
+                <div class="wrestler wrestler2" id="wrestler2">🤼</div>
+            </div>
+            <div class="match-status" id="matchStatus">મુકાબલો ચાલુ છે...</div>
+
+            <div class="progress-bar-container">
+                <div class="progress-label">
+                    <span id="progLabel1">ટીમ ૧: ૦</span>
+                    <span id="progLabel2">ટીમ ૨: ૦</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill-1" id="progFill1" style="width:0%"></div>
+                    <div class="progress-fill-2" id="progFill2" style="width:0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team 2 Panel -->
+        <div class="team-panel team2" id="team2Panel">
+            <div class="team-header">
+                <h3>🔴 ટીમ ૨</h3>
+                <div class="team-name-display" id="team2NameDisplay"></div>
+            </div>
+            <div class="score-display" id="score2">૦</div>
+            <div class="score-label">ગુણ / ૨૫</div>
+
+            <div class="question-box">
+                <div>
+                    <span class="question-number" id="qNum2">પ્રશ્ન ૧ / ૨૫</span>
+                    <div class="question-text" id="qText2"></div>
+                </div>
+            </div>
+
+            <div class="options-container" id="options2"></div>
+            <button class="clear-btn" onclick="clearSelection(2)">🗑️ ક્લિયર</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== WINNER OVERLAY ===== -->
+<div class="winner-overlay" id="winnerOverlay">
+    <div class="trophy-icon">🏆</div>
+    <div class="winner-title" id="winnerTitle">વિજેતા!</div>
+    <div class="winner-name" id="winnerNameDisplay"></div>
+
+    <div class="certificate" id="certificate">
+        <div class="cert-header">ભાઠા (મ/ખે) પ્રાથમિક શાળા</div>
+        <div class="cert-title">🏅 પ્રમાણપત્ર 🏅</div>
+        <div class="cert-body">
+            આથી પ્રમાણિત કરવામાં આવે છે કે<br>
+            <span class="cert-winner-name" id="certWinnerName"></span><br>
+            એ ધોરણ ૮ વિજ્ઞાન વિષયના<br>
+            <strong>"બળ અને દબાણ"</strong> પાઠની ક્વિઝમાં<br>
+            <strong>વિજેતા</strong> બન્યા છે.<br>
+            <span id="certScore"></span>
+        </div>
+        <div class="cert-footer">
+            <div class="cert-date" id="certDate"></div>
+            <div class="cert-sign">
+                <div class="cert-sign-line">શ્રી દિલીપકુમાર એચ. પ્રજાપતિ</div>
+                <small>શિક્ષક</small>
+            </div>
+        </div>
+    </div>
+
+    <button class="restart-btn" onclick="restartGame()">🔄 ફરીથી રમો</button>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    👨‍🏫 શ્રી દિલીપકુમાર એચ. પ્રજાપતિ
+</div>
+
+<script>
+    // ===== QUESTIONS DATABASE =====
+    // Team 1: Questions 1-25, Team 2: Questions 26-50
+    const allQuestions = [
+        // ===== TEAM 1 QUESTIONS (1-25) =====
+        {
+            q: "બળ એટલે શું?",
+            options: ["ખેંચાણ કે ધક્કો", "ગતિ", "વેગ", "ઊર્જા"],
+            answer: 0
+        },
+        {
+            q: "બળનો SI એકમ કયો છે?",
+            options: ["મીટર", "ન્યૂટન", "જૂલ", "વોટ"],
+            answer: 1
+        },
+        {
+            q: "ગુરુત્વાકર્ષણ બળ કોણે શોધ્યું?",
+            options: ["આઈન્સ્ટાઈન", "ન્યૂટન", "ગેલિલિઓ", "આર્કિમિડીઝ"],
+            answer: 1
+        },
+        {
+            q: "ઘર્ષણ બળ ગતિને ___.",
+            options: ["વધારે છે", "ઘટાડે છે", "સ્થિર રાખે છે", "બમણી કરે છે"],
+            answer: 1
+        },
+        {
+            q: "દબાણનો SI એકમ કયો છે?",
+            options: ["ન્યૂટન", "પાસ્કલ", "જૂલ", "કિલોગ્રામ"],
+            answer: 1
+        },
+        {
+            q: "દબાણ = ?",
+            options: ["બળ × ક્ષેત્રફળ", "બળ / ક્ષેત્રફળ", "ક્ષેત્રફળ / બળ", "બળ + ક્ષેત્રફળ"],
+            answer: 1
+        },
+        {
+            q: "ચુંબકીય બળ એ કયા પ્રકારનું બળ છે?",
+            options: ["સંપર્ક બળ", "અસંપર્ક બળ", "ઘર્ષણ બળ", "ગુરુત્વ બળ"],
+            answer: 1
+        },
+        {
+            q: "સ્નાયુ બળ એ કયા પ્રકારનું બળ છે?",
+            options: ["અસંપર્ક બળ", "ચુંબકીય બળ", "સંપર્ક બળ", "વિદ્યુત બળ"],
+            answer: 2
+        },
+        {
+            q: "છરી કાપવા માટે અણીદાર હોય છે કારણ કે...",
+            options: ["ક્ષેત્રફળ વધારે", "દબાણ ઓછું", "ક્ષેત્રફળ ઓછું, દબાણ વધારે", "વજન વધારે"],
+            answer: 2
+        },
+        {
+            q: "ઊંટના પગ પહોળા હોય છે કારણ કે...",
+            options: ["દબાણ વધારવા", "દબાણ ઘટાડવા", "ગતિ વધારવા", "સુંદર દેખાવા"],
+            answer: 1
+        },
+        {
+            q: "વાતાવરણીય દબાણ માપવાનું સાધન કયું છે?",
+            options: ["થર્મોમીટર", "બેરોમીટર", "એનિમોમીટર", "વોલ્ટમીટર"],
+            answer: 1
+        },
+        {
+            q: "પ્રવાહી દબાણ _____ સાથે વધે છે.",
+            options: ["ઊંચાઈ", "ઊંડાઈ", "તાપમાન", "રંગ"],
+            answer: 1
+        },
+        {
+            q: "બળ લગાડવાથી વસ્તુની _____ બદલાઈ શકે છે.",
+            options: ["ગતિ", "આકાર", "દિશા", "આ બધું"],
+            answer: 3
+        },
+        {
+            q: "ટ્રેક્ટરના ટાયર પહોળા હોય છે કારણ કે...",
+            options: ["ઝડપ વધે", "દબાણ ઘટે", "ઘર્ષણ ઘટે", "બળતણ બચે"],
+            answer: 1
+        },
+        {
+            q: "નીચેનામાંથી કયું અસંપર્ક બળ છે?",
+            options: ["ઘર્ષણ", "સ્નાયુ બળ", "ગુરુત્વાકર્ષણ", "તણાવ બળ"],
+            answer: 2
+        },
+        {
+            q: "1 પાસ્કલ = ?",
+            options: ["1 N/m", "1 N/m²", "1 N·m", "1 kg/m²"],
+            answer: 1
+        },
+        {
+            q: "બોલ ફેંકવો એ કયા પ્રકારનું બળ છે?",
+            options: ["ચુંબકીય બળ", "ગુરુત્વ બળ", "સ્નાયુ બળ", "વિદ્યુત બળ"],
+            answer: 2
+        },
+        {
+            q: "ઘર્ષણ બળ હંમેશા _____ દિશામાં લાગે છે.",
+            options: ["ગતિની દિશામાં", "ગતિની વિરુદ્ધ", "ઉપરની તરફ", "નીચેની તરફ"],
+            answer: 1
+        },
+        {
+            q: "પૃથ્વી ચંદ્રને _____ બળ દ્વારા ખેંચે છે.",
+            options: ["ચુંબકીય", "ગુરુત્વાકર્ષણ", "ઘર્ષણ", "વિદ્યુત"],
+            answer: 1
+        },
+        {
+            q: "સ્થિર વસ્તુને ગતિમાં લાવવા માટે _____ જરૂરી છે.",
+            options: ["ઊર્જા", "બળ", "દબાણ", "ગરમી"],
+            answer: 1
+        },
+        {
+            q: "ગેસ દબાણ બધી _____ લગાડે છે.",
+            options: ["એક દિશામાં", "બે દિશામાં", "બધી દિશામાં", "કોઈ દિશામાં નહીં"],
+            answer: 2
+        },
+        {
+            q: "સ્ટ્રો વડે પીણું પીવાય છે કારણ કે...",
+            options: ["ગુરુત્વ બળ", "વાતાવરણીય દબાણ", "ચુંબકીય બળ", "ઘર્ષણ"],
+            answer: 1
+        },
+        {
+            q: "બળના બે પ્રકાર કયા છે?",
+            options: ["ગતિ અને સ્થિર", "સંપર્ક અને અસંપર્ક", "ભારે અને હળવો", "નાનો અને મોટો"],
+            answer: 1
+        },
+        {
+            q: "સોય ચામડીમાં સરળતાથી ઘૂસે છે કારણ કે...",
+            options: ["તે ધાતુની છે", "ઓછા ક્ષેત્રફળ પર વધુ દબાણ", "ગુરુત્વ બળ", "ચુંબકીય બળ"],
+            answer: 1
+        },
+        {
+            q: "વજન એ _____ નું માપ છે.",
+            options: ["દ્રવ્યમાન", "ગુરુત્વ બળ", "દબાણ", "ઘનતા"],
+            answer: 1
+        },
+
+        // ===== TEAM 2 QUESTIONS (26-50) =====
+        {
+            q: "દબાણ વધારવા માટે _____ ઘટાડવું જોઈએ.",
+            options: ["બળ", "ગતિ", "ક્ષેત્રફળ", "વજન"],
+            answer: 2
+        },
+        {
+            q: "ન્યૂટનના ગતિના કેટલા નિયમો છે?",
+            options: ["એક", "બે", "ત્રણ", "ચાર"],
+            answer: 2
+        },
+        {
+            q: "કિલોગ્રામ _____ નો એકમ છે.",
+            options: ["બળ", "દબાણ", "દ્રવ્યમાન", "ગતિ"],
+            answer: 2
+        },
+        {
+            q: "તરવૈયા હાથ-પગ હલાવે છે, આ _____ બળ છે.",
+            options: ["ઘર્ષણ", "ગુરુત્વ", "સ્નાયુ", "ચુંબકીય"],
+            answer: 2
+        },
+        {
+            q: "ખીલી અણીદાર બનાવાય છે જેથી...",
+            options: ["સુંદર દેખાય", "ઓછા બળે વધુ દબાણ", "ઘર્ષણ ઓછું", "વજન ઓછું"],
+            answer: 1
+        },
+        {
+            q: "બરફ પર ચાલવું મુશ્કેલ છે કારણ કે...",
+            options: ["ઘર્ષણ વધુ", "ઘર્ષણ ઓછું", "દબાણ વધુ", "ગુરુત્વ વધુ"],
+            answer: 1
+        },
+        {
+            q: "જૂતાના તળિયે ખાંચા હોય છે જેથી...",
+            options: ["સુંદર દેખાય", "ઘર્ષણ વધે", "વજન ઘટે", "દબાણ ઘટે"],
+            answer: 1
+        },
+        {
+            q: "સ્થિર ઘર્ષણ _____ ઘર્ષણ કરતાં વધુ હોય છે.",
+            options: ["ગતિ", "લસરકી", "વાયુ", "પ્રવાહી"],
+            answer: 0
+        },
+        {
+            q: "હવામાં ફેંકેલો દડો નીચે પડે છે _____ ને કારણે.",
+            options: ["ઘર્ષણ", "ગુરુત્વ બળ", "ચુંબકીય બળ", "દબાણ"],
+            answer: 1
+        },
+        {
+            q: "તાળું ચાવીથી ખોલવું એ _____ બળ છે.",
+            options: ["ગુરુત્વ", "ચુંબકીય", "સ્નાયુ", "વિદ્યુત"],
+            answer: 2
+        },
+        {
+            q: "સમુદ્રમાં ઊંડે જતા દબાણ ___.",
+            options: ["ઘટે છે", "વધે છે", "સ્થિર રહે છે", "શૂન્ય થાય છે"],
+            answer: 1
+        },
+        {
+            q: "પવન ફૂંકાય તે _____ ના તફાવતને કારણે છે.",
+            options: ["તાપમાન", "દબાણ", "ગુરુત્વ", "ચુંબકત્વ"],
+            answer: 1
+        },
+        {
+            q: "પેરાશૂટ _____ બળ વધારે છે.",
+            options: ["ગુરુત્વ", "હવા ઘર્ષણ", "ચુંબકીય", "દબાણ"],
+            answer: 1
+        },
+        {
+            q: "રબરનો દડો દબાવો ત્યારે _____ બદલાય છે.",
+            options: ["રંગ", "વજન", "આકાર", "તાપમાન"],
+            answer: 2
+        },
+        {
+            q: "બળ _____ રાશિ છે.",
+            options: ["અદિશ", "સદિશ", "એકમ", "માત્રા"],
+            answer: 1
+        },
+        {
+            q: "વિદ્યુત બળ એ _____ બળ છે.",
+            options: ["સંપર્ક", "અસંપર્ક", "ઘર્ષણ", "સ્નાયુ"],
+            answer: 1
+        },
+        {
+            q: "બે વસ્તુ વચ્ચે _____ વિના ઘર્ષણ ન થાય.",
+            options: ["ગુરુત્વ", "હવા", "સંપર્ક", "ચુંબક"],
+            answer: 2
+        },
+        {
+            q: "લુબ્રિકન્ટ (તેલ) _____ ઘટાડવા વપરાય છે.",
+            options: ["ગુરુત્વ", "દબાણ", "ઘર્ષણ", "વજન"],
+            answer: 2
+        },
+        {
+            q: "પાણીની ટાંકીના તળિયે _____ દબાણ હોય.",
+            options: ["ઓછું", "વધુ", "શૂન્ય", "સરખું"],
+            answer: 1
+        },
+        {
+            q: "મેગ્નેટ લોખંડને _____ દ્વારા ખેંચે છે.",
+            options: ["ગુરુત્વ", "ઘર્ષણ", "ચુંબકીય બળ", "વાયુ દબાણ"],
+            answer: 2
+        },
+        {
+            q: "ભારે વસ્તુ ખસેડવા માટે _____ બળ જોઈએ.",
+            options: ["ઓછું", "વધુ", "શૂન્ય", "સમાન"],
+            answer: 1
+        },
+        {
+            q: "દરિયાકિનારે _____ દબાણ હોય છે.",
+            options: ["શૂન્ય", "ઓછું", "સામાન્ય વાતાવરણીય", "ખૂબ વધુ"],
+            answer: 2
+        },
+        {
+            q: "સ્પ્રિંગ બેલેન્સ _____ માપે છે.",
+            options: ["દ્રવ્યમાન", "બળ", "દબાણ", "ઘનતા"],
+            answer: 1
+        },
+        {
+            q: "ઘર્ષણ વિના આપણે _____ ન કરી શકીએ.",
+            options: ["જોઈ", "સાંભળી", "ચાલી", "વિચારી"],
+            answer: 2
+        },
+        {
+            q: "હાઈડ્રોલિક મશીન _____ ના સિદ્ધાંત પર કાર્ય કરે છે.",
+            options: ["ન્યૂટન", "પાસ્કલ", "આર્કિમિડીઝ", "ગેલિલિઓ"],
+            answer: 1
+        }
+    ];
+
+    // ===== GAME STATE =====
+    let team1Name = "ટીમ ૧";
+    let team2Name = "ટીમ ૨";
+    let score1 = 0;
+    let score2 = 0;
+    let currentQ1 = 0;
+    let currentQ2 = 0;
+    let selected1 = -1;
+    let selected2 = -1;
+    let gameOver = false;
+    let team1Questions = [];
+    let team2Questions = [];
+    let letterAnimTimers = [];
+
+    // Audio context for sound effects
+    let audioCtx = null;
+
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+    }
+
+    function playCorrectSound() {
+        initAudio();
+        // Uplifting melody
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.frequency.value = freq;
+            osc.type = 'sine';
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime + i * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + i * 0.12 + 0.3);
+            osc.start(audioCtx.currentTime + i * 0.12);
+            osc.stop(audioCtx.currentTime + i * 0.12 + 0.3);
+        });
+    }
+
+    function playWrongSound() {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.frequency.value = 200;
+        osc.type = 'sawtooth';
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.4);
+    }
+
+    function playWinSound() {
+        initAudio();
+        const melody = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.50];
+        melody.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.frequency.value = freq;
+            osc.type = 'triangle';
+            gain.gain.setValueAtTime(0.25, audioCtx.currentTime + i * 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + i * 0.15 + 0.4);
+            osc.start(audioCtx.currentTime + i * 0.15);
+            osc.stop(audioCtx.currentTime + i * 0.15 + 0.4);
+        });
+    }
+
+    // ===== GUJARATI NUMBER CONVERTER =====
+    function toGujarati(num) {
+        const digits = ['૦','૧','૨','૩','૪','૫','૬','૭','૮','૯'];
+        return String(num).split('').map(d => digits[parseInt(d)] || d).join('');
+    }
+
+    // ===== STAR BACKGROUND =====
+    function createStars() {
+        const container = document.getElementById('stars');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.width = star.style.height = (Math.random() * 3 + 1) + 'px';
+            container.appendChild(star);
+        }
+    }
+
+    // ===== LETTER BY LETTER ANIMATION =====
+    function animateText(elementId, text, callback) {
+        // Clear previous timers
+        letterAnimTimers.forEach(t => clearTimeout(t));
+        letterAnimTimers = [];
+
+        const el = document.getElementById(elementId);
+        el.textContent = '';
+        let i = 0;
+        function addLetter() {
+            if (i < text.length) {
+                el.textContent += text[i];
+                i++;
+                const timer = setTimeout(addLetter, 30);
+                letterAnimTimers.push(timer);
+            } else {
+                if (callback) callback();
+            }
+        }
+        addLetter();
+    }
+
+    // ===== RENDER OPTIONS =====
+    function renderOptions(team, questionIndex) {
+        const questions = team === 1 ? team1Questions : team2Questions;
+        const container = document.getElementById('options' + team);
+        container.innerHTML = '';
+
+        if (questionIndex >= 25) return;
+
+        const q = questions[questionIndex];
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt;
+            btn.style.animationDelay = (idx * 0.1) + 's';
+            btn.onclick = function() { selectOption(team, idx); };
+            container.appendChild(btn);
+        });
+    }
+
+    // ===== SELECT OPTION =====
+    function selectOption(team, idx) {
+        if (gameOver) return;
+
+        const container = document.getElementById('options' + team);
+        const buttons = container.querySelectorAll('.option-btn');
+        const questions = team === 1 ? team1Questions : team2Questions;
+        const currentQ = team === 1 ? currentQ1 : currentQ2;
+
+        if (currentQ >= 25) return;
+
+        // Remove previous selection
+        buttons.forEach(b => b.classList.remove('selected'));
+        buttons[idx].classList.add('selected');
+
+        if (team === 1) selected1 = idx;
+        else selected2 = idx;
+
+        // Auto-submit after selection
+        setTimeout(() => submitAnswer(team), 400);
+    }
+
+    // ===== SUBMIT ANSWER =====
+    function submitAnswer(team) {
+        if (gameOver) return;
+
+        const questions = team === 1 ? team1Questions : team2Questions;
+        const currentQ = team === 1 ? currentQ1 : currentQ2;
+        const selected = team === 1 ? selected1 : selected2;
+
+        if (selected === -1 || currentQ >= 25) return;
+
+        const container = document.getElementById('options' + team);
+        const buttons = container.querySelectorAll('.option-btn');
+        const correctIdx = questions[currentQ].answer;
+        const isCorrect = selected === correctIdx;
+
+        // Disable buttons temporarily
+        buttons.forEach(b => b.style.pointerEvents = 'none');
+
+        if (isCorrect) {
+            buttons[selected].classList.add('correct');
+            playCorrectSound();
+            showFeedback('✅');
+
+            if (team === 1) {
+                score1++;
+                document.getElementById('score1').textContent = toGujarati(score1);
+                // Push wrestler2 back
+                moveWrestler(1);
+            } else {
+                score2++;
+                document.getElementById('score2').textContent = toGujarati(score2);
+                // Push wrestler1 back
+                moveWrestler(2);
+            }
+            updateProgress();
+        } else {
+            buttons[selected].classList.add('wrong');
+            buttons[correctIdx].classList.add('correct');
+            playWrongSound();
+            showFeedback('❌');
+        }
+
+        // Check win condition
+        if (score1 >= 25 || score2 >= 25) {
+            setTimeout(() => declareWinner(), 1000);
+            return;
+        }
+
+        // Next question after delay
+        setTimeout(() => {
+            if (team === 1) {
+                currentQ1++;
+                selected1 = -1;
+                if (currentQ1 < 25) {
+                    loadQuestion(1);
+                } else {
+                    document.getElementById('qText1').textContent = "તમારા બધા પ્રશ્નો પૂર્ણ!";
+                    document.getElementById('qNum1').textContent = "પૂર્ણ";
+                    document.getElementById('options1').innerHTML = '';
+                }
+            } else {
+                currentQ2++;
+                selected2 = -1;
+                if (currentQ2 < 25) {
+                    loadQuestion(2);
+                } else {
+                    document.getElementById('qText2').textContent = "તમારા બધા પ્રશ્નો પૂર્ણ!";
+                    document.getElementById('qNum2').textContent = "પૂર્ણ";
+                    document.getElementById('options2').innerHTML = '';
+                }
+            }
+
+            // Check if both teams finished without anyone reaching 25
+            if (currentQ1 >= 25 && currentQ2 >= 25) {
+                setTimeout(() => declareWinner(), 500);
+            }
+        }, 1200);
+    }
+
+    // ===== MOVE WRESTLER =====
+    function moveWrestler(winningTeam) {
+        const w1 = document.getElementById('wrestler1');
+        const w2 = document.getElementById('wrestler2');
+
+        // Calculate position based on score difference
+        const diff = score1 - score2;
+        const maxShift = 25;
+        const shiftPercent = (diff / maxShift) * 30;
+
+        w1.style.left = (15 + shiftPercent) + '%';
+        w2.style.right = (15 - shiftPercent) + '%';
+
+        // Pulse animation
+        const winner = winningTeam === 1 ? w1 : w2;
+        winner.style.transform = 'scale(1.3)';
+        setTimeout(() => { winner.style.transform = 'scale(1)'; }, 300);
+    }
+
+    // ===== UPDATE PROGRESS =====
+    function updateProgress() {
+        document.getElementById('progFill1').style.width = (score1 / 25 * 50) + '%';
+        document.getElementById('progFill2').style.width = (score2 / 25 * 50) + '%';
+        document.getElementById('progLabel1').textContent = team1Name + ': ' + toGujarati(score1);
+        document.getElementById('progLabel2').textContent = team2Name + ': ' + toGujarati(score2);
+
+        // Update match status
+        const status = document.getElementById('matchStatus');
+        if (score1 > score2) {
+            status.textContent = team1Name + ' આગળ છે! 💪';
+        } else if (score2 > score1) {
+            status.textContent = team2Name + ' આગળ છે! 💪';
+        } else {
+            status.textContent = 'બરાબર! મુકાબલો ગરમ છે! 🔥';
+        }
+    }
+
+    // ===== SHOW FEEDBACK =====
+    function showFeedback(emoji) {
+        const flash = document.createElement('div');
+        flash.className = 'feedback-flash';
+        flash.textContent = emoji;
+        document.body.appendChild(flash);
+        setTimeout(() => flash.remove(), 800);
+    }
+
+    // ===== CLEAR SELECTION =====
+    function clearSelection(team) {
+        const container = document.getElementById('options' + team);
+        const buttons = container.querySelectorAll('.option-btn');
+        buttons.forEach(b => {
+            b.classList.remove('selected');
+            b.style.pointerEvents = 'auto';
+        });
+        if (team === 1) selected1 = -1;
+        else selected2 = -1;
+    }
+
+    // ===== LOAD QUESTION =====
+    function loadQuestion(team) {
+        const questions = team === 1 ? team1Questions : team2Questions;
+        const currentQ = team === 1 ? currentQ1 : currentQ2;
+
+        if (currentQ >= 25) return;
+
+        const qNumEl = 'qNum' + team;
+        const qTextEl = 'qText' + team;
+
+        document.getElementById(qNumEl).textContent = 'પ્રશ્ન ' + toGujarati(currentQ + 1) + ' / ૨૫';
+        animateText(qTextEl, questions[currentQ].q);
+        renderOptions(team, currentQ);
+    }
+
+    // ===== DECLARE WINNER =====
+    function declareWinner() {
+        gameOver = true;
+        let winnerName, winnerScore;
+
+        if (score1 >= 25 || score1 > score2) {
+            winnerName = team1Name;
+            winnerScore = score1;
+        } else if (score2 >= 25 || score2 > score1) {
+            winnerName = team2Name;
+            winnerScore = score2;
+        } else {
+            // Tie - but this shouldn't happen if one reaches 25 first
+            winnerName = team1Name + " અને " + team2Name;
+            winnerScore = score1;
+        }
+
+        playWinSound();
+
+        document.getElementById('winnerTitle').textContent = '🎉 વિજેતા! 🎉';
+        document.getElementById('winnerNameDisplay').textContent = '🏆 ' + winnerName + ' 🏆';
+        document.getElementById('certWinnerName').textContent = winnerName;
+        document.getElementById('certScore').textContent = 'ગુણ: ' + toGujarati(winnerScore) + ' / ૨૫';
+
+        // Set date
+        const now = new Date();
+        const dateStr = toGujarati(now.getDate()) + '/' + toGujarati(now.getMonth() + 1) + '/' + toGujarati(now.getFullYear());
+        document.getElementById('certDate').textContent = 'તારીખ: ' + dateStr;
+
+        document.getElementById('winnerOverlay').classList.add('active');
+        createConfetti();
+    }
+
+    // ===== CONFETTI =====
+    function createConfetti() {
+        const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f1c40f', '#9b59b6', '#e67e22', '#1abc9c'];
+        for (let i = 0; i < 100; i++) {
+            setTimeout(() => {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.width = (Math.random() * 10 + 5) + 'px';
+                piece.style.height = (Math.random() * 10 + 5) + 'px';
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 4000);
+            }, i * 50);
+        }
+    }
+
+    // ===== START QUIZ =====
+    function startQuiz() {
+        const name1 = document.getElementById('team1Name').value.trim();
+        const name2 = document.getElementById('team2Name').value.trim();
+
+        team1Name = name1 || "ટીમ ૧";
+        team2Name = name2 || "ટીમ ૨";
+
+        document.getElementById('team1NameDisplay').textContent = team1Name;
+        document.getElementById('team2NameDisplay').textContent = team2Name;
+
+        // Assign questions
+        team1Questions = allQuestions.slice(0, 25);
+        team2Questions = allQuestions.slice(25, 50);
+
+        // Hide name entry, show game
+        document.getElementById('nameEntryPage').style.display = 'none';
+        document.getElementById('gameArea').classList.add('active');
+
+        initAudio();
+        loadQuestion(1);
+        loadQuestion(2);
+        updateProgress();
+    }
+
+    // ===== RESTART =====
+    function restartGame() {
+        score1 = 0;
+        score2 = 0;
+        currentQ1 = 0;
+        currentQ2 = 0;
+        selected1 = -1;
+        selected2 = -1;
+        gameOver = false;
+
+        document.getElementById('score1').textContent = '૦';
+        document.getElementById('score2').textContent = '૦';
+        document.getElementById('wrestler1').style.left = '15%';
+        document.getElementById('wrestler2').style.right = '15%';
+        document.getElementById('winnerOverlay').classList.remove('active');
+        document.getElementById('gameArea').classList.remove('active');
+        document.getElementById('nameEntryPage').style.display = 'flex';
+
+        // Clear confetti
+        document.querySelectorAll('.confetti-piece').forEach(e => e.remove());
+    }
+
+    // ===== INIT =====
+    createStars();
+</script>
+
+</body>
+</html>
